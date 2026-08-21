@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地震台网 · 震源定位与机制解控制台</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>地震台网 · 震源定位 / 定级 / 震源机制解 控制台</h1>
+  <p class="sub">台站与到时 → 震源定位 → 震级 → 速报 → 震源机制解 → 余震序列 → 终报归档</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>1. 台网与台站</h2>
+    <div class="row">
+      <label>网络代码<input id="net-code" value="SN" /></label>
+      <label>网络名称<input id="net-name" value="区域台网" /></label>
+      <button id="btn-net">建立网络</button>
+    </div>
+    <div class="row">
+      <label>网络ID<input id="st-net" value="1" /></label>
+      <label>台站代码<input id="st-code" value="S01" /></label>
+      <label>纬度<input id="st-lat" value="30.00" /></label>
+      <label>经度<input id="st-lon" value="103.00" /></label>
+      <label>高程(m)<input id="st-elev" value="500" /></label>
+      <label>类型<select id="st-type"><option>BB</option><option>SP</option><option>strong</option></select></label>
+      <label>灵敏度<input id="st-sens" value="1" /></label>
+      <button id="btn-station">建立台站</button>
+    </div>
+    <div class="row">
+      <label>模型名称<input id="vm-name" value="crust1d" /></label>
+      <label>层(逗号分隔 深度,vp,vs)<input id="vm-layers" value="0,6.0,3.5|20,6.5,3.7|35,8.0,4.6" /></label>
+      <button id="btn-vm">建立速度模型</button>
+    </div>
+    <div class="out"><pre id="net-out"></pre></div>
+  </section>
+
+  <section class="panel">
+    <h2>2. 事件与到时</h2>
+    <div class="row">
+      <label>发震时刻(RFC3339)<input id="ev-origin" value="2026-01-15T09:00:00Z" /></label>
+      <label>初估纬度<input id="ev-lat" value="30.10" /></label>
+      <label>初估经度<input id="ev-lon" value="103.10" /></label>
+      <label>初估深度(km)<input id="ev-depth" value="10" /></label>
+      <button id="btn-event">建立事件</button>
+    </div>
+    <div class="row">
+      <label>事件ID<input id="ar-event" value="1" /></label>
+      <button id="btn-load-template">载入示例到时</button>
+      <button id="btn-arrivals">录入到时</button>
+      <span class="hint" id="ar-status"></span>
+    </div>
+    <div class="out"><pre id="ev-out"></pre></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. 定位 · 定级 · 速报 · 机制解</h2>
+    <div class="row">
+      <label>事件ID<input id="op-event" value="1" /></label>
+      <button id="btn-locate">定位</button>
+      <button id="btn-mag">计算震级</button>
+      <button id="btn-qr">生成速报</button>
+      <button id="btn-focal">震源机制解</button>
+      <button id="btn-finalize">终报定稿</button>
+    </div>
+    <div class="row">
+      <label>震级修订值<input id="rv-mag" value="3.5" /></label>
+      <label>修订纬度<input id="rv-lat" value="30.105" /></label>
+      <label>修订经度<input id="rv-lon" value="103.095" /></label>
+      <button id="btn-revise">修订速报</button>
+    </div>
+    <div class="out"><pre id="op-out"></pre></div>
+  </section>
+
+  <section class="panel">
+    <h2>4. 余震序列 · 对账 · 告警</h2>
+    <div class="row">
+      <label>主震ID<input id="seq-main" value="1" /></label>
+      <label>时间窗(天)<input id="seq-days" value="30" /></label>
+      <label>半径(km)<input id="seq-radius" value="100" /></label>
+      <button id="btn-seq">识别余震序列</button>
+    </div>
+    <div class="row">
+      <button id="btn-reconcile">运行对账(重启恢复)</button>
+      <button id="btn-alarms">查看告警</button>
+      <button id="btn-summary">事件综合报告</button>
+      <button id="btn-reset">清空数据</button>
+    </div>
+    <div class="out"><pre id="ops-out"></pre></div>
+  </section>
+</main>
+<footer><span id="health">…</span></footer>
+<script src="/app.js"></script>
+</body>
+</html>
