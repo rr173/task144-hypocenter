@@ -1,0 +1,12 @@
+# Local SQLite state and test artifacts
+*.db
+*.db-*
+*.db-wal
+*.db-shm
+*.out
+*.test
+
+# Local dependency and editor caches are reproducible from go.mod/go.sum.
+vendor/
+node_modules/
+.DS_Store
